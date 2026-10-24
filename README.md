@@ -2,7 +2,7 @@
 
 A few small command-line tools for tidying up a photo library.
 
-Pre-built binaries for the XMP tools are published to the [`latest` release](https://git.roman.lol/roman/photo-tools/releases/tag/latest) on every push to `main`. The download commands below use the Linux x86-64 build; swap the suffix to match your system:
+Pre-built binaries for the XMP tools are attached to each [release](https://git.roman.lol/roman/photo-tools/releases). The download commands below fetch the Linux x86-64 build of a given version; set `VERSION` to the release you want and swap the suffix to match your system:
 
 - Linux: `-linux-amd64`, `-linux-arm64`
 - macOS: `-darwin-amd64`, `-darwin-arm64` (Apple Silicon)
@@ -17,8 +17,9 @@ Removes a rating from XMP sidecar files. It scans a directory recursively and st
 Download and install:
 
 ```sh
+VERSION=v1.0.0
 curl -L -o xmp-rating-clean \
-  https://git.roman.lol/roman/photo-tools/releases/download/latest/xmp-rating-clean-linux-amd64
+  https://git.roman.lol/roman/photo-tools/releases/download/$VERSION/xmp-rating-clean-linux-amd64
 chmod +x xmp-rating-clean
 ```
 
@@ -42,8 +43,9 @@ Resolves clashing sidecar names. Some software writes `photo.ext.xmp`, others wr
 Download and install:
 
 ```sh
+VERSION=v1.0.0
 curl -L -o xmp-cleanup \
-  https://git.roman.lol/roman/photo-tools/releases/download/latest/xmp-cleanup-linux-amd64
+  https://git.roman.lol/roman/photo-tools/releases/download/$VERSION/xmp-cleanup-linux-amd64
 chmod +x xmp-cleanup
 ```
 
@@ -77,3 +79,9 @@ Run:
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-dir` | `.` | Directory to organise |
+
+## Releasing
+
+Tag the commit with a `vX.Y.Z` version and publish a release for it on Forgejo. Publishing triggers the release workflow, which builds the XMP tools for every platform above and attaches the binaries to the release. [mirror-sync](https://git.roman.lol/roman/mirror-sync) then copies the release and its binaries to the GitHub mirror on its next hourly run.
+
+To rebuild the binaries for an existing release, run the release workflow by hand with that release's tag.
